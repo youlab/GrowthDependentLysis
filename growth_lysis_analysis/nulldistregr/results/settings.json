@@ -1,0 +1,19 @@
+{
+  "statistic": "posterior_mean_fit",
+  "sampler": "NumPyro NUTS",
+  "hour": 6,
+  "numpyro": "0.19.0",
+  "jax": "0.6.2",
+  "chains": 4,
+  "target": 0.99,
+  "null_od_extension_stride": 20,
+  "coordinates": "conditional Gaussian standardization with log Jacobian",
+  "observed_draws": 5000,
+  "observed_warmup": 2000,
+  "observed_seed": 42,
+  "refit_draws": 5000,
+  "refit_warmup": 2000,
+  "simulation_seed": 1761,
+  "source_hash": "bf23fcd4e9b38d3c733b9239dfddf2fb0aaeeef455ee77cfa577b79f869bf8b1",
+  "simulations": 20
+}

@@ -1,0 +1,58 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx,indentfirst}
+\usepackage[hmargin=0.78in,vmargin=0.82in]{geometry}
+\pagestyle{empty}
+\setlength{\parindent}{0.25in}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\section*{The impact of model structure on estimated slope and fit}
+We examined whether shared error could explain the relationship between growth and lysis. Let \(X=\widehat G=G+\epsilon_G\), \(Y=\widehat L=L+\epsilon_L\) and \(\epsilon_N=\widehat N-N\), where \(N\) is the net rate of change. Since \(L=G-N\),
+\[
+ \epsilon_L=\widehat L-L=(\widehat G-\widehat N)-(G-N)=\epsilon_G-\epsilon_N .
+\]
+Under the null, let \(Z=(G,L,\epsilon_G,\epsilon_N)\sim P_0\) and write \(\mathbb E_0[\cdot]=\mathbb E_{Z\sim P_0}[\cdot]\). Assume the four variables are mutually independent with finite second moments and \(\mathbb E_0[\epsilon_G]=\mathbb E_0[\epsilon_N]=0\). Let \(\mu_W=\mathbb E_0[W]\) and \(\sigma_W^2=\operatorname{Var}_0(W)\). Then
+\[
+\begin{aligned}
+ C=\operatorname{Cov}_0(X,Y)
+ &=\mathbb E_{Z\sim P_0}[(X-\mu_X)(Y-\mu_Y)]\\
+ &=\mathbb E_0[XY]-\mu_Y\mathbb E_0[X]-\mu_X\mathbb E_0[Y]+\mu_X\mu_Y\\
+ &=\mathbb E_0[XY]-\mathbb E_0[X]\mathbb E_0[Y]\\
+ &=\mathbb E_0[(G+\epsilon_G)(L+\epsilon_G-\epsilon_N)]
+   -\mathbb E_0[G+\epsilon_G]\,\mathbb E_0[L+\epsilon_G-\epsilon_N]\\
+ &=\mathbb E_0[GL]+\mathbb E_0[G\epsilon_G]-\mathbb E_0[G\epsilon_N]+\mathbb E_0[L\epsilon_G]+\mathbb E_0[\epsilon_G^2]-\mathbb E_0[\epsilon_G\epsilon_N]-\mathbb E_0[G]\mathbb E_0[L]\\
+ &=\mathbb E_0[GL]-\mathbb E_0[G]\mathbb E_0[L]+\mathbb E_0[\epsilon_G^2]=\mathbb E_0[\epsilon_G^2]=\sigma_{\epsilon_G}^2
+ \qquad\text{(independence assumption)}.
+\end{aligned}
+\]
+Since we assume \(G,L,\epsilon_G,\epsilon_N\) are independent, the marginal variances of \(X\) and \(Y\) are \(\sigma_X^2=\sigma_G^2+\sigma_{\epsilon_G}^2\) and \(\sigma_Y^2=\sigma_L^2+\sigma_{\epsilon_G}^2+\sigma_{\epsilon_N}^2\). Let \(a_0\) and \(b_0\) be the intercept and slope that minimize the expected squared error under the null,
+\[
+ \mathbb E_0[(Y-a-bX)^2]=(\mu_Y-a-b\mu_X)^2+\sigma_Y^2-2bC+b^2\sigma_X^2 .
+\]
+The condition \(\left.\nabla_{(a,b)}\mathbb E_0[(Y-a-bX)^2]\right|_{(a_0,b_0)}=\mathbf 0\) gives
+\[
+ a_0=\mu_Y-b_0\mu_X,\qquad b_0=\frac{C}{\sigma_X^2}=\frac{\sigma_{\epsilon_G}^2}{\sigma_G^2+\sigma_{\epsilon_G}^2}.
+\]
+As a result, the \(R^2\) under the null is
+\[
+ R_0^2=1-\frac{\mathbb E_0[(Y-a_0-b_0X)^2]}{\sigma_Y^2}
+ =\frac{C^2}{\sigma_X^2\sigma_Y^2}
+ =\frac{\sigma_{\epsilon_G}^4}
+ {(\sigma_G^2+\sigma_{\epsilon_G}^2)(\sigma_L^2+\sigma_{\epsilon_G}^2+\sigma_{\epsilon_N}^2)}.
+\]
+Even when \(G\) and \(L\) are independent, shared errors in their estimates can produce a positive slope and inflate \(R^2\).
+
+% begin simulation
+For each of 20 null datasets, we independently sampled \(G\) and \(L\) at 6 h from their marginal posterior distributions. To simulate independence between \(G\) and \(L\), we shuffled lysis rates across the 57 strains within each replicate (Figure 1A). We added Gaussian noise to the simulated measurements used to estimate \(G\) and \(L\), with error variances inferred from the observed data as described in Supplementary Note 4. We then inferred the regression parameters for each null dataset using the same Bayesian MCMC procedure. Across replicates, the median covariance between posterior mean \(G\) and \(L\) was 81--93\% lower under the null than in the observed data, consistent with the weaker linear association expected when the underlying rates are independent. The null medians were 0.057--0.126 for slope and 0.0003--0.0018 for \(R^2\), and in all three replicates the observed posterior medians for both measures exceeded the 97.5th percentiles of their null distributions (Figure 1B). Under these assumptions, shared errors alone are unlikely to explain the observed relationship between growth and lysis.
+% end simulation
+
+\newpage
+\noindent\includegraphics[width=\linewidth]{../../figures/Growth_lysis.pdf}
+
+\noindent\textbf{Figure 1. Growth and lysis under the independence assumption.}
+\textbf{Panel~A} shows growth and lysis before and after shuffling lysis rates across all 57 strains within each replicate. Each point represents one strain in one simulation before we added measurement noise. Ellipses represent the contours of the multivariate Gaussian fitted to the data.
+\textbf{Panel~B} shows the posterior distributions of \(R^2\) (left), slope (middle), and intercept (right). Each box extends from the 25th to the 75th percentile of the draws, and the horizontal line inside marks the median. Orange represents the observed data, and blue represents data simulated under the null.
+\end{document}
